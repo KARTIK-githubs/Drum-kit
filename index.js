@@ -13,8 +13,10 @@
   });
   }
   document.addEventListener("keydown", function(event){
-    handleClick(event.key);
-    addButtonAnimation(event.key);
+    const key = event.key.toLowerCase();
+    if (event.repeat || !/^[wasdjkl]$/.test(key)) return;
+    handleClick(key);
+    addButtonAnimation(key);
   });
 
   function handleClick(key){
@@ -54,6 +56,7 @@
 
   function addButtonAnimation(currentKey){
     var activeKeyButton = document.querySelector("." + currentKey);
+    if (!activeKeyButton) return;
     activeKeyButton.classList.add("pressed");
     setTimeout(function(){
       activeKeyButton.classList.remove("pressed");
